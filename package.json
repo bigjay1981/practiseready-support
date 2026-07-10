@@ -7,7 +7,9 @@
     "start": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "astro": "astro"
+    "astro": "astro",
+    "serve": "http-server dist -p 8080 -s",
+    "test:a11y": "start-server-and-test serve http://localhost:8080 \"pa11y-ci\""
   },
   "dependencies": {
     "@astrojs/starlight": "^0.37.7",
@@ -16,5 +18,10 @@
     "@fontsource/ibm-plex-mono": "^5.2.7",
     "astro": "^5.6.0",
     "sharp": "^0.34.5"
+  },
+  "devDependencies": {
+    "http-server": "^14.1.1",
+    "pa11y-ci": "^4.1.1",
+    "start-server-and-test": "^3.0.11"
   }
 }
