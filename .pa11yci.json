@@ -11,6 +11,9 @@
     "http://localhost:8080/getting-started/",
     "http://localhost:8080/administrators/",
     "http://localhost:8080/using/competencies/",
+    "http://localhost:8080/using/assessments/",
+    "http://localhost:8080/using/cqc/",
+    "http://localhost:8080/using/org-structure/",
     "http://localhost:8080/faq/",
     "http://localhost:8080/release-notes/"
   ]

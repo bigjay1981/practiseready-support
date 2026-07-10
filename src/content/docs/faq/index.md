@@ -7,7 +7,7 @@ Quick answers to the questions people ask most often about PractiseReady. For
 fuller guidance, see [Using PractiseReady](/using/competencies/) and
 [Administrators](/administrators/).
 
-## What you'll find here
+## Common questions
 
 ### Does PractiseReady hold patient or clinical data?
 
