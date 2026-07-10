@@ -1,49 +1,25 @@
-# Starlight Starter Kit: Basics
+# PractiseReady Docs
 
-[![Built with Starlight](https://astro.badg.es/v2/built-with-starlight/tiny.svg)](https://starlight.astro.build)
+Static documentation site for PractiseReady (Astro Starlight). Runs locally; not
+yet deployed.
 
-```
-npm create astro@latest -- --template starlight
-```
+## Local development
+- Install: `npm install`
+- Dev server (hot reload): `npm run dev`
+- Production build: `npm run build` → static site in `dist/`
+- Preview the built site: `npm run preview`
+- Accessibility gate (WCAG 2.2 AA): `npm run test:a11y`
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+## CI
+Pushes and PRs run `.github/workflows/ci.yml`: build + accessibility check. No deploy.
 
-## 🚀 Project Structure
-
-Inside of your Astro + Starlight project, you'll see the following folders and files:
-
-```
-.
-├── public/
-├── src/
-│   ├── assets/
-│   ├── content/
-│   │   └── docs/
-│   └── content.config.ts
-├── astro.config.mjs
-├── package.json
-└── tsconfig.json
-```
-
-Starlight looks for `.md` or `.mdx` files in the `src/content/docs/` directory. Each file is exposed as a route based on its file name.
-
-Images can be added to `src/assets/` and embedded in Markdown with a relative link.
-
-Static assets, like favicons, can be placed in the `public/` directory.
-
-## 🧞 Commands
-
-All commands are run from the root of the project, from a terminal:
-
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Check out [Starlight’s docs](https://starlight.astro.build/), read [the Astro documentation](https://docs.astro.build), or jump into the [Astro Discord server](https://astro.build/chat).
+## Deploying later (deferred — not part of the current iteration)
+The built site is plain static files in `dist/`, hostable anywhere. The intended
+target is nginx on the VPS at `docs.practiseready.com`:
+1. **DNS:** A record `docs.practiseready.com` → 185.199.222.128.
+2. **VPS:** serve `/var/www/docs.practiseready.com` via an nginx server block using
+   `try_files $uri $uri/ $uri.html =404;` and a long-cache rule for `/_astro/`
+   (`expires 1y; add_header Cache-Control "public, immutable";`). `nginx -t` then reload.
+3. **TLS:** `certbot --nginx -d docs.practiseready.com`.
+4. **CI deploy step:** add an rsync of `dist/` to the VPS, gated on `VPS_HOST`,
+   `VPS_USER`, `VPS_SSH_KEY` secrets.
