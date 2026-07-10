@@ -19,9 +19,12 @@ on a smaller one.
   unit automatically sees everyone beneath it in the tree, without needing a
   separate grant per team.
 - **Reporting by unit** — compliance reports and the CQC readiness dashboard
-  can be viewed at any level of the tree, not just a flat department list.
-- **The CQC tie-in** — site-level units can carry a CQC registered-location
-  reference, so organisation structure and CQC preparedness stay connected.
+  follow the same cascading scope as visibility: a manager or assessor sees
+  data for their unit and everything beneath it in the tree, not just a flat
+  department list.
+- **The CQC tie-in** — a future release will let site-level units carry a CQC
+  registered-location reference, so organisation structure and CQC
+  preparedness can stay connected. This isn't available yet.
 
 This structure is distinct from **line management** (who reports to whom),
 which is recorded separately per person — the two are independent, since
