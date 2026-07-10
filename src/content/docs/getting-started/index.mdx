@@ -4,15 +4,50 @@ description: Introduction to PractiseReady.
 ---
 
 import { Aside, Steps } from '@astrojs/starlight/components';
-import ScreenshotFrame from '../../../components/ScreenshotFrame.astro';
 
-Placeholder — content added in Task 6.
+PractiseReady is a workforce compliance and development platform for clinical and
+care teams — *Confidence in Competence*. It gives every person a live picture of
+what they're required to do, what they've achieved, and what's coming due, while
+giving managers, assessors and administrators the same picture across their team
+or the whole organisation.
 
-<Aside type="tip">Callouts use Starlight's built-in Aside.</Aside>
+PractiseReady holds **staff records only** — job roles, competencies, training and
+development data. It never stores patient or clinical information.
+
+## What you'll find here
+
+- **[Using PractiseReady](/using/competencies/)** — day-to-day guidance on
+  competencies, assessments, CQC preparedness and org structure.
+- **[Administrators](/administrators/)** — setup, staff, roles and permissions.
+- **[FAQ](/faq/)** — quick answers to common questions.
+- **[Release notes](/release-notes/)** — what's changed, and when.
+
+## Signing in
 
 <Steps>
-1. First step.
-2. Second step.
+1. Open the link your organisation has given you and sign in — either with your
+   organisation's single sign-on (Microsoft Entra ID) or a local PractiseReady
+   account, depending on how your organisation has configured access.
+2. Complete multi-factor authentication if prompted.
+3. You'll land on the dashboard for your role — see below.
 </Steps>
 
-<ScreenshotFrame src="/favicon.svg" alt="Example placeholder image" caption="A framed screenshot." />
+<Aside type="tip">
+Access to PractiseReady is set up for you by an administrator before your first
+sign-in. If you can't get in, ask your administrator to check your staff record
+and role assignment rather than trying to self-register.
+</Aside>
+
+## Roles at a glance
+
+PractiseReady grants access based on your role in the app, not your job title:
+
+- **Staff** — see your own required competencies, compliance status and
+  development plan.
+- **Assessor** — everything Staff can see, plus the ability to record assessments
+  for the competencies (or frameworks) you're scoped to.
+- **Admin** — full access: staff, roles and requirements, frameworks and
+  competencies, CQC mapping, and organisation structure.
+
+Which screens you see depends on which of these you've been assigned — most
+people are Staff, with Assessor and Admin layered on for those who need them.
