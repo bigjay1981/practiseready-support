@@ -1,1 +1,33 @@
-/* assured-record theme — filled in Task 3 */
+/* PractiseReady Docs — "The assured record." Maps brand tokens onto Starlight. */
+@import '@fontsource-variable/bricolage-grotesque';
+@import '@fontsource-variable/hanken-grotesk';
+@import '@fontsource/ibm-plex-mono/400.css';
+@import '@fontsource/ibm-plex-mono/500.css';
+
+:root {
+  --sl-font: 'Hanken Grotesk Variable', system-ui, sans-serif;
+  --sl-font-mono: 'IBM Plex Mono', ui-monospace, 'SFMono-Regular', monospace;
+
+  /* Dark theme (Starlight default). Accent = brand-bright for contrast on dark. */
+  --sl-color-accent-low: #084f49;
+  --sl-color-accent: #12968a;
+  --sl-color-accent-high: #cfeae6;
+}
+
+:root[data-theme='light'] {
+  /* Light theme. Accent = brand / brand-deep. */
+  --sl-color-accent-low: #cfeae6;
+  --sl-color-accent: #0b6b63;
+  --sl-color-accent-high: #084f49;
+}
+
+/* Display font on headings (Starlight uses --sl-font for everything by default). */
+.sl-markdown-content h1,
+.sl-markdown-content h2,
+.sl-markdown-content h3,
+.sl-markdown-content h4,
+h1#_top,
+.content-panel h1 {
+  font-family: 'Bricolage Grotesque Variable', system-ui, sans-serif;
+  letter-spacing: -0.02em;
+}
