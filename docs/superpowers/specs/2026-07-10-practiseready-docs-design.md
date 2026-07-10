@@ -103,13 +103,16 @@ strongest — a polished, public, on-brand portal.
 - Add a lightweight **pa11y-ci** check to CI to catch regressions — mirroring
   the app's axe-core discipline without importing its heavier test harness.
 
-### Deployment
+### Deployment (deferred)
 
-- **GitHub Actions** workflow: build the static site, then deploy to the VPS
-  (rsync/scp into the nginx-served directory for `docs.practiseready.com`).
-- No QEMU/native cross-build concerns — this is a plain Node build producing
-  static HTML, far simpler than the .NET demo pipeline.
-- nginx server block + DNS record for `docs.practiseready.com`.
+- **This iteration is local-only.** Run and preview with `npm run dev` /
+  `npm run build && npm run preview`; nothing is published.
+- The repo may still be pushed to a GitHub remote, where a **CI workflow builds
+  the site and runs the accessibility gate** (no deploy step).
+- Production deployment to the VPS (nginx server block + DNS record for
+  `docs.practiseready.com`, TLS via certbot, and a CI rsync of `dist/`) is
+  **captured as a runbook in the README for a later iteration**. No QEMU/native
+  cross-build concerns when that happens — it's a plain static build.
 
 ## Future-proofing the CMS seam (deferred, not built)
 

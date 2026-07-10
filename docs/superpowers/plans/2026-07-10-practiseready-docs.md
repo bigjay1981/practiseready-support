@@ -2,9 +2,9 @@
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
-**Goal:** Build a standalone, static, public documentation site for PractiseReady using Astro Starlight, themed to the "assured record" design language, deployed to the VPS at `docs.practiseready.com`.
+**Goal:** Build a standalone, static, public documentation site for PractiseReady using Astro Starlight, themed to the "assured record" design language, runnable and previewable locally (production deployment deferred to a later iteration).
 
-**Architecture:** Astro + Starlight produces a static site (no runtime, no database). Content is Markdown/MDX under `src/content/docs/`, edited directly by Jamie and Claude with git for history. Search is client-side (Pagefind, built into Starlight). Accessibility is gated in CI with pa11y-ci. Deployment is a GitHub Actions build that ships the static `dist/` to nginx on the VPS.
+**Architecture:** Astro + Starlight produces a static site (no runtime, no database). Content is Markdown/MDX under `src/content/docs/`, edited directly by Jamie and Claude with git for history. Search is client-side (Pagefind, built into Starlight). Accessibility is gated with pa11y-ci. The repo can be pushed to a GitHub remote where CI builds it and runs the accessibility gate; production deployment (VPS/nginx/DNS) is deferred and captured as a runbook for later.
 
 **Tech Stack:** Astro 5.x, `@astrojs/starlight`, MDX, Pagefind (bundled), `@fontsource` fonts (Bricolage Grotesque, Hanken Grotesk, IBM Plex Mono), pa11y-ci, GitHub Actions.
 
@@ -18,7 +18,7 @@
 - **Design language:** "The assured record." Reuse exact tokens from `~/PractiseReady-Site/src/styles/global.css` — brand teal `--brand: #0b6b63` (NOT NHS blue), `--brand-deep: #084f49`, `--brand-bright: #12968a`; fonts Bricolage Grotesque (display), Hanken Grotesk (body), IBM Plex Mono (mono). RAG colours are for status meaning only, never decoration.
 - **No CMS in this iteration** — but keep content as flat Markdown with conventional frontmatter so a Git CMS can be added later without migration.
 - **Repo:** `~/PractiseReady-Docs` (already git-initialised; contains only `docs/` specs/plans so far).
-- **Deploy target:** static files behind nginx on the existing VPS (`ssh root@185.199.222.128`), served at `docs.practiseready.com`.
+- **Deployment: deferred.** Run and preview locally for now (`npm run dev` / `npm run build && npm run preview`). The repo may still be pushed to a GitHub remote for backup and CI, but there is **no production/VPS deploy** in this iteration — the VPS/nginx/DNS steps are recorded as a runbook for later.
 
 ---
 
@@ -31,8 +31,8 @@
 - `src/assets/` — logo, favicon, screenshots.
 - `src/components/Steps.astro`, `src/components/ScreenshotFrame.astro` — MDX helpers.
 - `.pa11yci.json` — accessibility test config.
-- `.github/workflows/deploy.yml` — build + deploy workflow.
-- `deploy/nginx-docs.conf` — nginx server block (applied manually on the VPS).
+- `.github/workflows/ci.yml` — build + accessibility check on push/PR (no deploy).
+- `README.md` — local dev instructions + deferred deploy runbook.
 
 ---
 
@@ -537,30 +537,38 @@ git commit -m "test: add pa11y-ci WCAG 2.2 AA accessibility gate"
 
 ---
 
-### Task 8: Deployment — GitHub Actions build + VPS nginx
+### Task 8: Local preview, CI validation, and repo remote (deploy deferred)
 
 **Files:**
-- Create: `.github/workflows/deploy.yml`
-- Create: `deploy/nginx-docs.conf`
-- Create: `README.md` (deploy + DNS runbook)
+- Create: `.github/workflows/ci.yml`
+- Create: `README.md`
 
 **Interfaces:**
 - Consumes: the tested site from Task 7.
-- Produces: a CI workflow that builds on push to `main` and rsyncs `dist/` to the VPS; an nginx server block for `docs.practiseready.com`; a runbook covering the manual VPS/DNS steps.
+- Produces: a documented local run/preview workflow, a CI workflow that builds and runs the accessibility gate on push/PR (no deployment), and the site pushed to a GitHub remote. Production deploy is deferred and captured as a runbook.
 
-- [ ] **Step 1: Write the deploy workflow**
+- [ ] **Step 1: Add a `preview` script for viewing the built site locally**
 
-Create `.github/workflows/deploy.yml`:
+In `package.json`, add to `"scripts"`:
+
+```json
+"preview": "astro preview"
+```
+
+- [ ] **Step 2: Write the CI workflow (build + a11y, no deploy)**
+
+Create `.github/workflows/ci.yml`:
 
 ```yaml
-name: Deploy docs
+name: CI
 on:
   push:
     branches: [main]
+  pull_request:
   workflow_dispatch:
 
 jobs:
-  deploy:
+  build:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -571,87 +579,74 @@ jobs:
       - run: npm ci
       - run: npm run build
       - run: npm run test:a11y
-      - name: Deploy to VPS
-        uses: burnett01/rsync-deployments@7.0.2
-        with:
-          switches: -avzr --delete
-          path: dist/
-          remote_path: /var/www/docs.practiseready.com/
-          remote_host: ${{ secrets.VPS_HOST }}
-          remote_user: ${{ secrets.VPS_USER }}
-          remote_key: ${{ secrets.VPS_SSH_KEY }}
 ```
 
-- [ ] **Step 2: Write the nginx server block**
+- [ ] **Step 3: Write the README (local dev + deferred deploy runbook)**
 
-Create `deploy/nginx-docs.conf`:
-
-```nginx
-server {
-    listen 80;
-    server_name docs.practiseready.com;
-    root /var/www/docs.practiseready.com;
-    index index.html;
-
-    location / {
-        try_files $uri $uri/ $uri.html =404;
-    }
-
-    # Starlight emits hashed assets — cache them hard.
-    location /_astro/ {
-        expires 1y;
-        add_header Cache-Control "public, immutable";
-    }
-}
-```
-
-- [ ] **Step 3: Write the runbook**
-
-Create `README.md` documenting the manual, one-time steps (these are Jamie's to run — they touch DNS and the VPS, and are outside CI):
+Create `README.md`:
 
 ```markdown
 # PractiseReady Docs
 
-Static docs site (Astro Starlight). Local dev: `npm install && npm run dev`.
-Build: `npm run build`. Accessibility: `npm run test:a11y`.
+Static documentation site for PractiseReady (Astro Starlight). Runs locally; not
+yet deployed.
 
-## One-time deploy setup (manual)
-1. **DNS:** add an A record `docs.practiseready.com` → the VPS IP (185.199.222.128).
-2. **VPS:** `mkdir -p /var/www/docs.practiseready.com`; copy `deploy/nginx-docs.conf`
-   to `/etc/nginx/sites-available/`, symlink into `sites-enabled/`, `nginx -t`,
-   `systemctl reload nginx`.
+## Local development
+- Install: `npm install`
+- Dev server (hot reload): `npm run dev`
+- Production build: `npm run build` → static site in `dist/`
+- Preview the built site: `npm run preview`
+- Accessibility gate (WCAG 2.2 AA): `npm run test:a11y`
+
+## CI
+Pushes and PRs run `.github/workflows/ci.yml`: build + accessibility check. No deploy.
+
+## Deploying later (deferred — not part of the current iteration)
+The built site is plain static files in `dist/`, hostable anywhere. The intended
+target is nginx on the VPS at `docs.practiseready.com`:
+1. **DNS:** A record `docs.practiseready.com` → 185.199.222.128.
+2. **VPS:** serve `/var/www/docs.practiseready.com` via an nginx server block using
+   `try_files $uri $uri/ $uri.html =404;` and a long-cache rule for `/_astro/`
+   (`expires 1y; add_header Cache-Control "public, immutable";`). `nginx -t` then reload.
 3. **TLS:** `certbot --nginx -d docs.practiseready.com`.
-4. **GitHub secrets:** set `VPS_HOST`, `VPS_USER`, `VPS_SSH_KEY` (a deploy key
-   authorised on the VPS) in the repo settings.
-
-Pushes to `main` then build, run the a11y gate, and rsync `dist/` to the VPS.
+4. **CI deploy step:** add an rsync of `dist/` to the VPS, gated on `VPS_HOST`,
+   `VPS_USER`, `VPS_SSH_KEY` secrets.
 ```
 
-- [ ] **Step 4: Verify the workflow and nginx config are syntactically sound**
+- [ ] **Step 4: Verify the workflow YAML is valid**
 
 ```bash
 cd ~/PractiseReady-Docs && \
-  python3 -c "import yaml,sys; yaml.safe_load(open('.github/workflows/deploy.yml')); print('YAML_OK')"
+  python3 -c "import yaml; yaml.safe_load(open('.github/workflows/ci.yml')); print('YAML_OK')"
 ```
-Expected: `YAML_OK`. (nginx config is validated on the VPS with `nginx -t` during the manual runbook step, not in CI.)
+Expected: `YAML_OK`.
 
-- [ ] **Step 5: Commit**
+- [ ] **Step 5: Confirm the built site previews locally**
+
+```bash
+cd ~/PractiseReady-Docs && npm run build
+```
+Then run `npm run preview`, open the served URL in the preview browser, `read_page`
+the home page and one section page, and take a screenshot. Confirm the hero, teal
+theming, and sidebar render. Stop the preview server when done.
+
+- [ ] **Step 6: Commit**
 
 ```bash
 cd ~/PractiseReady-Docs
 git add -A
-git commit -m "ci: add GitHub Actions deploy, nginx config, and runbook"
+git commit -m "ci: add build/a11y CI workflow and README (deploy deferred)"
 ```
 
-- [ ] **Step 6: Push and confirm the first deploy (after Jamie completes the manual runbook)**
+- [ ] **Step 7: Push to the GitHub remote (Jamie creates the repo)**
 
 ```bash
 cd ~/PractiseReady-Docs
 git branch -M main
-git remote add origin <repo-url>   # if not already set
+git remote add origin <repo-url>   # Jamie provides the URL after creating the GitHub repo
 git push -u origin main
 ```
-Expected: the Actions run goes green and `https://docs.practiseready.com` serves the home page.
+Expected: the CI run goes green (build + a11y). No deployment occurs.
 
 ---
 
