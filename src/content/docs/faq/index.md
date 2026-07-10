@@ -26,8 +26,10 @@ sign-off; a competency is only achieved through assessor sign-off.
 
 PractiseReady supports Microsoft Entra ID single sign-on and/or local
 PractiseReady accounts, depending on how your organisation has configured
-authentication. Your organisation may require multi-factor authentication as
-part of sign-in — you'll be prompted to set it up or use it where it applies.
+authentication. If you sign in with a local PractiseReady account,
+multi-factor authentication (MFA) is required — you'll be prompted to set it
+up the first time you sign in. If your organisation uses Microsoft Entra ID
+single sign-on, MFA is governed by your organisation's Entra sign-in policy.
 See [Getting Started](/getting-started/).
 
 ### What happens when a competency expires?
