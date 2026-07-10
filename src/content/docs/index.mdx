@@ -1,40 +1,33 @@
 ---
-title: Welcome to Starlight
-description: Get started building your docs site with Starlight.
-template: splash # Remove or comment out this line to display the site sidebar on this page.
+title: PractiseReady Help
+description: Help and documentation for PractiseReady — confidence in competence.
+template: splash
 hero:
-  tagline: Congrats on setting up a new Starlight project!
-  image:
-    file: ../../assets/houston.webp
+  tagline: Confidence in competence. Guides, references, and answers for using PractiseReady.
   actions:
-    - text: Example Guide
-      link: /guides/example/
+    - text: Get started
+      link: /getting-started/
       icon: right-arrow
-    - text: Read the Starlight docs
-      link: https://starlight.astro.build
-      icon: external
+      variant: primary
+    - text: Administrator guide
+      link: /administrators/
+      icon: open-book
       variant: minimal
 ---
 
 import { Card, CardGrid } from '@astrojs/starlight/components';
 
-## Next steps
-
 <CardGrid stagger>
-	<Card title="Update content" icon="pencil">
-		Edit `src/content/docs/index.mdx` to see this page change.
-	</Card>
-	<Card title="Change page layout" icon="document">
-		Delete `template: splash` in `src/content/docs/index.mdx` to display a
-		sidebar on this page.
-	</Card>
-	<Card title="Add new content" icon="add-document">
-		Add Markdown or MDX files to `src/content/docs` to create new pages.
-	</Card>
-	<Card title="Configure your site" icon="setting">
-		Edit your `sidebar` and other config in `astro.config.mjs`.
-	</Card>
-	<Card title="Read the docs" icon="open-book">
-		Learn more in [the Starlight Docs](https://starlight.astro.build/).
-	</Card>
+  <Card title="Getting Started" icon="rocket">
+    First steps, signing in, and orientation. [Open](/getting-started/)
+  </Card>
+  <Card title="Using PractiseReady" icon="pencil">
+    Competencies, assessments, CQC preparedness, org structure. [Open](/using/competencies/)
+  </Card>
+  <Card title="Administrators" icon="setting">
+    Setup, users, and configuration. [Open](/administrators/)
+  </Card>
+  <Card title="FAQ" icon="question">
+    Quick answers to common questions. [Open](/faq/)
+  </Card>
 </CardGrid>
