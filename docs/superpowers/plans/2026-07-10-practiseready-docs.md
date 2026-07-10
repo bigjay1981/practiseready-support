@@ -643,7 +643,7 @@ git commit -m "ci: add build/a11y CI workflow and README (deploy deferred)"
 ```bash
 cd ~/PractiseReady-Docs
 git branch -M main
-git remote add origin <repo-url>   # Jamie provides the URL after creating the GitHub repo
+git remote add origin https://github.com/bigjay1981/practiseready-support.git
 git push -u origin main
 ```
 Expected: the CI run goes green (build + a11y). No deployment occurs.
